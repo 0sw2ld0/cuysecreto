@@ -1,10 +1,12 @@
-# Mantiene activo el proyecto gratuito de Supabase: lo pausa tras 7 días sin actividad.
-# Cada 2 días hace una consulta de solo lectura (busca un código de grupo que no existe).
+# Mantiene activo el proyecto gratuito de Supabase solo en diciembre (temporada de amigo secreto).
+# Supabase lo pausa tras 7 días sin actividad: en enero esta tarea deja de correr y el proyecto
+# se pausa solo, conservando los datos. Para el próximo diciembre, reactívalo en el panel.
+# Cada 2 días de diciembre hace una consulta de solo lectura (busca un código que no existe).
 # Usa la clave publishable, que ya es pública en web/config.js.
-name: Mantener Supabase activo
+name: Mantener Supabase activo (diciembre)
 on:
   schedule:
-    - cron: "17 13 */2 * *"
+    - cron: "17 13 */2 12 *"
   workflow_dispatch:
 permissions:
   contents: read
